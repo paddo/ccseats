@@ -98,7 +98,7 @@ test('a low seat offers handoff to the best seat and resumes there in a new herd
   expect(runs).toEqual([
     ['ui.close', 'ccseats'],
     ['herdr', 'tab', 'create', '--workspace', 'w3', '--cwd', '/work', '--label', 'p2', '--focus'],
-    ['herdr', 'pane', 'run', 'w3:p9', 'ccseats p2 --resume sess-1 --fork-session'],
+    ['herdr', 'pane', 'run', 'w3:p9', 'env CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 ccseats p2 --resume sess-1 --fork-session'],
   ])
 })
 
@@ -137,7 +137,7 @@ test('inside tmux the seat handoff opens a tmux window', async ($, on) => {
   await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
   const ui = await $.ui.mount({ plugin: 'ccseats', surface: 'terminal', component: 'AbovePrompt', props: BAND })
   await ui.press({ key: 'handoff' })
-  expect(runs).toEqual([['ui.close', 'ccseats'], ['tmux', 'new-window', '-c', '/work', '-n', 'p2', 'ccseats p2 --resume sess-1 --fork-session']])
+  expect(runs).toEqual([['ui.close', 'ccseats'], ['tmux', 'new-window', '-c', '/work', '-n', 'p2', 'env CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 ccseats p2 --resume sess-1 --fork-session']])
 })
 
 test('with no known terminal the command goes to the clipboard', async ($, on) => {
@@ -146,11 +146,11 @@ test('with no known terminal the command goes to the clipboard', async ($, on) =
   const ui = await $.ui.mount({ plugin: 'ccseats', surface: 'terminal', component: 'AbovePrompt', props: BAND })
   await ui.press({ key: 'handoff' })
   expect(runs).toEqual([['ui.close', 'ccseats'], ['pbcopy']])
-  expect(stdins).toEqual(['ccseats p2 --resume sess-1 --fork-session'])
-  expect(toasts).toEqual(['Copied: ccseats p2 --resume sess-1 --fork-session'])
+  expect(stdins).toEqual(['env CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 ccseats p2 --resume sess-1 --fork-session'])
+  expect(toasts).toEqual(['Copied: env CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 ccseats p2 --resume sess-1 --fork-session'])
 })
 
-const COMMAND = 'ccseats p2 --resume sess-1 --fork-session'
+const COMMAND = 'env CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 ccseats p2 --resume sess-1 --fork-session'
 
 async function pressHandoff($: Engine) {
   await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })

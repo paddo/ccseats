@@ -186,10 +186,11 @@ async function launch($: EngineInterface, label: string, command: string) {
 
 // Resumes this conversation on another seat. The seats share projects/, so the transcript is
 // there; --fork-session gives the new seat its own session id so two processes never write one file.
+// Claude Code asks before it continues another account's session, even a fork. Picking the seat already answered that.
 async function handoff($: EngineInterface, seat: Seat) {
   await $.ui.close({ id: PANE })
   await update($, isDismissed, () => true)
-  await launch($, seat.name, `ccseats ${shq(seat.name)} --resume ${shq(await $.session.id())} --fork-session`)
+  await launch($, seat.name, `env CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 ccseats ${shq(seat.name)} --resume ${shq(await $.session.id())} --fork-session`)
 }
 
 // Other CLIs cannot read a Claude transcript, so the model writes a brief over its own cached

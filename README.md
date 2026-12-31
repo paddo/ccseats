@@ -57,6 +57,8 @@ Your existing `~/.claude` is not moved or changed. It becomes the first seat and
 
 Everything after the seat name goes to `claude` unchanged: `ccseats work --resume`.
 
+`-c` and `--resume` see the sessions of every seat, but Claude Code ties a session to the account it started on. When you continue one on another seat, it shows "This session belongs to another account". Choose "Copy to <account> and continue". With `-p` there is no dialog and the command fails, so add `--fork-session`: `ccseats work -p -c --fork-session "..."`. Either way the new seat's account receives the earlier messages.
+
 A short alias is handy: `alias cl=ccseats`.
 
 ## How it works
@@ -140,7 +142,7 @@ The `plugin/` folder is a Claude Code mod (Claude Code 2.1.287 or later). It run
 
 - `/seats`: a pane with 5h, weekly and model meters for every seat, and the time to each reset. `●` marks this session's seat, `★` the seat the picker would choose.
 - A band above the prompt when this seat is over a picker threshold.
-- Handoff. A digit in the pane resumes this conversation on that seat in a new tab, as `ccseats <seat> --resume <id> --fork-session`. The seats share `projects/`, so the transcript is already there.
+- Handoff. A digit in the pane resumes this conversation on that seat in a new tab, as `ccseats <seat> --resume <id> --fork-session`. The seats share `projects/`, so the transcript is already there. The handoff turns off Claude Code's "This session belongs to another account" dialog for the new session, because picking the seat already answers it.
 - Handoff to Codex or Grok (`c`, `g`). Those tools cannot read a Claude transcript, so Claude first writes a handoff brief over its own cached transcript to `~/.cache/ccseats/handoffs/`. The other agent starts with that brief.
 
 Install it once. The seats share `plugins/` and `settings.json`, so every seat gets it:
